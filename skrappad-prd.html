@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skrappad — Product Requirements Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#F5EDD8;--cream-dark:#EBE0C4;--brown:#6B4C2A;--brown-dark:#5C3D1E;
+  --brown-deep:#3D2410;--rust:#A0522D;--terra:#C4704A;--sage:#7B8C6E;
+  --ink:#2C1F0E;--ink-light:#4A3728;--warm-gray:#8B7D6B;--paper:#FAF4E8;
+  --chop:#C72E2E;--chop-light:#F9E8E8;
+}
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--paper);color:var(--ink);max-width:760px;margin:0 auto;position:relative;}
+body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(107,76,42,0.055) 28px,rgba(107,76,42,0.055) 29px);pointer-events:none;z-index:0;}
+.content{position:relative;z-index:1;}
+
+/* COVER */
+.cover{background:linear-gradient(160deg,#7B5C38 0%,#5C3D1E 60%,#3D2410 100%);padding:56px 48px 48px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 85%,rgba(196,112,74,0.22) 0%,transparent 55%);}
+.cover-inner{position:relative;z-index:1;}
+.cover-tag{display:inline-block;background:rgba(245,237,216,0.13);border:1px solid rgba(245,237,216,0.28);color:#E8D9B8;font-family:'Special Elite',monospace;font-size:11px;letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-bottom:24px;text-transform:uppercase;}
+.cover-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:600;color:#F5EDD8;line-height:1.15;margin-bottom:8px;}
+.cover-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#C4A882;margin-bottom:32px;}
+.cover-meta{display:flex;gap:32px;flex-wrap:wrap;border-top:1px solid rgba(245,237,216,0.18);padding-top:20px;}
+.cover-meta-label{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1.5px;color:#9B8060;text-transform:uppercase;display:block;margin-bottom:3px;}
+.cover-meta-value{font-family:'Crimson Pro',serif;font-size:14px;color:#D4BE96;}
+.spine{height:12px;background:#3D2410;}
+
+/* SECTIONS */
+.section{padding:36px 48px;border-bottom:1px solid rgba(107,76,42,0.11);}
+.section:last-child{border-bottom:none;}
+.section-num{font-family:'Special Elite',monospace;font-size:11px;color:var(--terra);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.section-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--brown);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--cream-dark);position:relative;}
+.section-title::after{content:'';position:absolute;bottom:-2px;left:0;width:48px;height:2px;background:var(--terra);}
+p{font-size:17px;line-height:1.75;color:var(--ink-light);margin-bottom:12px;}
+p:last-child{margin-bottom:0;}
+
+.highlight-box{background:rgba(196,112,74,0.08);border-left:3px solid var(--terra);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;}
+.highlight-box p{font-style:italic;font-size:16px;color:var(--brown);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.card{background:#FFF9EE;border:1px solid rgba(107,76,42,0.15);border-radius:8px;padding:18px;}
+.card-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--brown);margin-bottom:8px;}
+.card p{font-size:14.5px;line-height:1.65;}
+
+ul.sketch-list{list-style:none;padding:0;margin-top:12px;}
+ul.sketch-list li{font-size:16px;line-height:1.7;color:var(--ink-light);padding:6px 0 6px 24px;position:relative;border-bottom:1px dashed rgba(107,76,42,0.12);}
+ul.sketch-list li:last-child{border-bottom:none;}
+ul.sketch-list li::before{content:'';position:absolute;left:6px;top:14px;width:7px;height:7px;border:1.5px solid var(--terra);border-radius:50%;}
+
+.badge{display:inline-block;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:3px;text-transform:uppercase;margin-left:8px;vertical-align:middle;}
+.badge-must{background:rgba(160,82,45,0.12);color:var(--rust);}
+.badge-should{background:rgba(123,140,110,0.15);color:var(--sage);}
+.badge-could{background:rgba(107,76,42,0.1);color:var(--warm-gray);}
+.badge-changed{background:rgba(196,112,74,0.18);color:#8B3A10;}
+
+.feature-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(107,76,42,0.12);}
+.feature-row:last-child{border-bottom:none;}
+.feature-icon-wrap{width:36px;height:36px;border-radius:8px;background:rgba(196,112,74,0.1);border:1px solid rgba(196,112,74,0.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.feature-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--brown);margin-bottom:3px;}
+.feature-desc{font-size:14.5px;color:var(--warm-gray);line-height:1.6;}
+
+/* STICKERS */
+.sticker-section-label{font-family:'Special Elite',monospace;font-size:11px;color:var(--terra);letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 10px;}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.sticker-card{background:#FFF9EE;border:1px solid rgba(107,76,42,0.15);border-radius:10px;padding:14px 10px;text-align:center;}
+.sticker-svg{width:54px;height:54px;margin:0 auto 8px;}
+.sticker-label{font-family:'Special Elite',monospace;font-size:10px;color:var(--warm-gray);letter-spacing:0.5px;line-height:1.4;}
+.chop-card{background:#FFF9EE;border:1.5px solid rgba(160,82,45,0.25);border-radius:10px;padding:14px 10px;text-align:center;position:relative;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;margin-top:20px;}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1.5px;background:repeating-linear-gradient(to bottom,var(--terra) 0,var(--terra) 6px,transparent 6px,transparent 12px);}
+.timeline-item{position:relative;margin-bottom:24px;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-dot{position:absolute;left:-24px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--terra);}
+.timeline-dot.filled{background:var(--terra);}
+.timeline-phase{font-family:'Special Elite',monospace;font-size:10px;color:var(--terra);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;}
+.timeline-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--brown);margin-bottom:4px;}
+.timeline-desc{font-size:14.5px;color:var(--warm-gray);line-height:1.6;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;}
+.metric-card{background:#FFF9EE;border:1px solid rgba(107,76,42,0.15);border-radius:8px;padding:16px 14px;text-align:center;}
+.metric-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:var(--terra);line-height:1;margin-bottom:4px;}
+.metric-label{font-size:12.5px;color:var(--warm-gray);line-height:1.4;}
+
+/* FOOTER */
+.footer{background:linear-gradient(160deg,#5C3D1E 0%,#3D2410 100%);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;}
+.footer-title{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:#C4A882;}
+.footer-ver{font-family:'Special Elite',monospace;font-size:11px;color:#7A6040;letter-spacing:1px;}
+
+@media(max-width:560px){
+  .section{padding:28px 24px;}.cover{padding:40px 24px 36px;}.cover-title{font-size:30px;}
+  .two-col{grid-template-columns:1fr;}.sticker-grid{grid-template-columns:repeat(3,1fr);}
+  .metrics{grid-template-columns:repeat(2,1fr);}.footer{flex-direction:column;gap:8px;padding:20px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="content">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-tag">Product Requirements Document</div>
+    <div class="cover-title">Skrappad</div>
+    <div class="cover-subtitle">A digital scrapbook for everyone</div>
+    <div class="cover-meta">
+      <div><span class="cover-meta-label">Version</span><span class="cover-meta-value">v1.1 Final</span></div>
+      <div><span class="cover-meta-label">Date</span><span class="cover-meta-value">2026</span></div>
+      <div><span class="cover-meta-label">By</span><span class="cover-meta-value">Windgaze</span></div>
+      <div><span class="cover-meta-label">Status</span><span class="cover-meta-value">Shipped ✦</span></div>
+    </div>
+  </div>
+</div>
+<div class="spine"></div>
+
+<!-- 1. OVERVIEW -->
+<div class="section">
+  <div class="section-num">01 — Overview</div>
+  <div class="section-title">Product Overview</div>
+  <p>Skrappad is a mobile-first digital scrapbook app that lets anyone drop in photos, sketches, thoughts and stickers to make a collage of their day or travels. Like a notepad, users can "tear" a page by saving it as an image and sharing with friends.</p>
+  <p>Built as a single HTML file, Skrappad runs entirely in the browser with no install required. It is designed with a warm, rustic, skeuomorphic aesthetic — cream paper, ruled lines, leather texture — evoking the tactile feel of a real scrapbook.</p>
+  <div class="highlight-box">
+    <p>"Make your own scrapbook — drop in your photos, sketches, thoughts and stickers, then tear the page and share with friends."</p>
+  </div>
+</div>
+
+<!-- 2. PROBLEM -->
+<div class="section">
+  <div class="section-num">02 — Problem Statement</div>
+  <div class="section-title">The Problem We're Solving</div>
+  <p>People want to capture and share moments in a personalised, expressive way — but existing tools are either too complex (Photoshop), too social-media-focused (Instagram), or too plain (Notes app). There is no lightweight, tactile, fun tool for making a quick personal collage and sharing it as a single image.</p>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">No easy collage tool</div>
+      <p>Creating a quick visual collage of photos, text and stickers requires multiple apps and too much effort for casual everyday use.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Sharing feels impersonal</div>
+      <p>Sending individual photos lacks personality. People want to share a curated moment — not a camera roll dump.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Scrapbooking is niche</div>
+      <p>Physical scrapbooking is time-consuming. Digital alternatives are too feature-heavy. There's no casual, mobile-first middle ground.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">No sense of place or voice</div>
+      <p>Generic sharing strips away personality. Location stamps, handwritten captions, and stickers add the human touch that's missing.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 3. USERS -->
+<div class="section">
+  <div class="section-num">03 — Target Users</div>
+  <div class="section-title">Who This Is For</div>
+  <div class="two-col">
+    <div>
+      <div class="card-title" style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--brown);margin-bottom:10px;">Primary: everyday memory makers</div>
+      <ul class="sketch-list">
+        <li>Travellers who want to document trips visually</li>
+        <li>Friends who want to share a day out as a collage</li>
+        <li>Urban sketchers capturing location and artwork together</li>
+        <li>Anyone who kept a physical scrapbook or journal</li>
+        <li>Age range 18–45, comfortable with smartphones</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card-title" style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--brown);margin-bottom:10px;">Secondary: recipients</div>
+      <ul class="sketch-list">
+        <li>Friends and family who receive the saved image</li>
+        <li>No app install needed — just a photo in their camera roll</li>
+        <li>Social media audiences (Instagram, WhatsApp stories)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4. FEATURES -->
+<div class="section">
+  <div class="section-num">04 — Core Features</div>
+  <div class="section-title">Feature Set</div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v10M5 8l4 4 4-4" stroke="#C4704A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14h12" stroke="#C4704A" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Photo &amp; image upload <span class="badge badge-must">Must have</span></div>
+      <div class="feature-desc">Upload photos from camera roll or shoot directly. Images are freely draggable and pinch-to-scale/rotate on mobile, with slider controls on desktop. Supports JPG, PNG, HEIC.</div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 6h10M9 6v7M6 13h6" stroke="#C4704A" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Text annotations <span class="badge badge-must">Must have</span></div>
+      <div class="feature-desc">Place handwritten-style text anywhere on the canvas. Supports Regular, Bold and Italic weights. Highlight and Underline decoration. Pinch to resize and rotate on mobile.</div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#C4704A" stroke-width="1.5"/><path d="M6.5 10.5c.7.9 1.5 1.3 2.5 1.3s1.8-.4 2.5-1.3" stroke="#C4704A" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="7.5" r="0.8" fill="#C4704A"/><circle cx="11" cy="7.5" r="0.8" fill="#C4704A"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Sticker library <span class="badge badge-must">Must have</span></div>
+      <div class="feature-desc">Three tabs: Travel (nature, food, transport), Buildings (architecture, landmarks), and Chops (location stamp circles). All stickers are pinch-scalable and rotatable.</div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#C4704A" stroke-width="1.5"/><circle cx="9" cy="9" r="3" stroke="#C4704A" stroke-width="1.2"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Location stamp chops <span class="badge badge-must">Must have</span></div>
+      <div class="feature-desc">Circular rubber-stamp style stickers. Three presets (I Was Here!, Fun Times, Singapore) plus a custom field. Three ink colours: red, blue, black. Selecting a chop on canvas and changing colour updates it live.</div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v10M5 8l4 4 4-4" stroke="#C4704A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14h12" stroke="#C4704A" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Save as image <span class="badge badge-must">Must have</span></div>
+      <div class="feature-desc">Exports the canvas as a PNG including the ruled notebook lines. On mobile uses the Web Share API to trigger the native iOS share sheet with Save Image. On desktop triggers a direct download.</div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="2" stroke="#C4704A" stroke-width="1.5"/><path d="M6 8h6M6 11h4" stroke="#C4704A" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="feature-name">Onboarding modal <span class="badge badge-should">Should have</span></div>
+      <div class="feature-desc">First-launch welcome screen explaining what Skrappad does. Shown once per device using localStorage. Never appears again after dismissal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. DESIGN PRINCIPLES -->
+<div class="section">
+  <div class="section-num">05 — Design Principles</div>
+  <div class="section-title">UX &amp; Design Principles</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Paper, not pixels</div>
+      <p>Cream backgrounds, ruled lines, a red margin line, leather texture in the header, and ring-binding details. The UI evokes a physical notepad at every level.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Mobile-first, pinch-native</div>
+      <p>All transform interactions on mobile use pinch gestures — scale and rotate simultaneously, anchored to the midpoint between fingers. Desktop uses sliders for precision.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Warmth over perfection</div>
+      <p>Organic layouts, handwritten fonts, imperfect stamp textures. The app should feel made by a human, for humans. Not a productivity tool — a creative playground.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Tear and share</div>
+      <p>The primary output is a saved image — like tearing a page from a notepad. The canvas is the means; the exported PNG is the end product to share.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 6. ROADMAP -->
+<div class="section">
+  <div class="section-num">06 — Roadmap</div>
+  <div class="section-title">What Was Built</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot filled"></div>
+      <div class="timeline-phase">Phase 1 — Shipped</div>
+      <div class="timeline-title">Core canvas, text, images, stickers &amp; save</div>
+      <div class="timeline-desc">Full canvas with drag, pinch, rotate. Text with style toolbar. Image upload and transform. Sticker library with travel, buildings and chop tabs. Save as image with ruled lines captured. Onboarding modal.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot filled"></div>
+      <div class="timeline-phase">Phase 1 — Shipped</div>
+      <div class="timeline-title">PWA home screen support</div>
+      <div class="timeline-desc">Custom app icon, apple-mobile-web-app-capable meta tags, safe area insets, viewport-fit cover. Web Share API for native iOS save-to-photos in standalone mode.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Phase 2 — Future</div>
+      <div class="timeline-title">Multiple pages &amp; undo/redo</div>
+      <div class="timeline-desc">Swipe between pages like a real scrapbook. Undo/redo stack for accidental deletions. Page thumbnails strip.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Phase 3 — Future</div>
+      <div class="timeline-title">Community &amp; sharing</div>
+      <div class="timeline-desc">Opt-in public gallery. Location-based discovery. Share link generation. To be evaluated after Phase 2 retention data.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. METRICS -->
+<div class="section">
+  <div class="section-num">07 — Success Metrics</div>
+  <div class="section-title">How We'll Know It's Working</div>
+  <div class="metrics">
+    <div class="metric-card"><div class="metric-num">3</div><div class="metric-label">taps from open to first sticker placed</div></div>
+    <div class="metric-card"><div class="metric-num">30s</div><div class="metric-label">from canvas open to saved image</div></div>
+    <div class="metric-card"><div class="metric-num">60%</div><div class="metric-label">of users return within 7 days</div></div>
+    <div class="metric-card"><div class="metric-num">70%</div><div class="metric-label">of saves include at least one sticker or annotation</div></div>
+    <div class="metric-card"><div class="metric-num">40%</div><div class="metric-label">of saved images shared externally</div></div>
+    <div class="metric-card"><div class="metric-num">&lt;2%</div><div class="metric-label">upload failure rate on supported file types</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-title">Skrappad PRD — by Windgaze</div>
+  <div class="footer-ver">v1.1 · 2026 · Shipped ✦</div>
+</div>
+
+</div>
+</body>
+</html>
